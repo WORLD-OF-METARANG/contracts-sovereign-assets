@@ -1,15 +1,18 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<div dir="ltr" lang="en-US" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+<!-- METARANG-DOC-REV: 2026-12-20T20:32:07Z | 706a72222520 -->
+<div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / contracts-sovereign-assets" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/contracts-sovereign-assets" />
   <meta itemprop="programmingLanguage" content="Solidity ^0.8.20 & ^0.8.27 (OpenZeppelin v5 ERC721, ERC721URIStorage, ERC721Pausable, ERC721Burnable, ERC721Royalty, Ownable) + 3 Foundry workspaces (`The Aryana Island`, `The Middle Tower`, `The Earth NFT`) + 5 Remix/standalone ERC-721 collections (`AriyanaF1`, `AriyanaF1U1`, `AriyanaTower`, `greateTunb`, `the Earth/TheEarth`)" />
   <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
   <meta itemprop="inLanguage" content="en-US" />
+</div>
 
 ![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/contracts-sovereign-assets/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/contracts-sovereign-assets/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/contracts-sovereign-assets/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/contracts-sovereign-assets/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/contracts-sovereign-assets/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/contracts-sovereign-assets/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/contracts-sovereign-assets/blob/main/docs/i18n/README.ja.md)
-> **Governance Role (`blockchain-cryptography` · `REPO-034`):** Sovereign virtual real-estate, island, tower, floor, and planetary ERC-721 NFT smart-contract monorepo for **World of MetaRang** (`REPO-034`), housing `8` distinct ERC-721 contracts (`1,471` non-vendor LOC) across `3` Foundry workspaces (`AryanaIsland`, `MiddleTower`, `TheEarth`) and `5` standalone hierarchical `ERC721Royalty` collections (`AriyanaTower`, `AriyanaF1`, `AriyanaF1U1`, `greateTunb`, `the Earth/TheEarth`). No ERC-1155 contract resides in this repository (`LevelAssets1155.sol` lives in `contracts-citizen-levels`). Four-layer forensics uncovered **1 CRITICAL & 2 HIGH defects**: `SEC-SOV-01` (**CRITICAL** — `AryanaIsland.rentIsland()` accepts `0 wei` with no occupancy check and has zero `withdraw()` function, enabling free lease hijacking and permanently locking ETH), `SEC-SOV-02` (**HIGH** — `MiddleTower.rentFloor()` allows `_days = 0`, traps excess ETH, omits `ReentrancyGuard`, routes rent to contract `owner()` instead of `ownerOf()`, and `mintFloor()` violates CEI), and `SEC-SOV-03` (**HIGH** — `immutable initialOwner` permanent metadata/6%-royalty lock-in across 5 `^0.8.27` contracts, duplicate `TheEarth`, Polygon Amoy `80002` drift vs Arbitrum One `42161`, and `0/8` ABI presence in `blockchain-abi`).
+
+> **Architectural Role (`blockchain-cryptography` · `REPO-034`):** Implementation of ERC-721 and ERC-1155 smart contracts for MetaRang's Digital Public Goods. Facilitates true cryptographic ownership of Virtual Land, 3D Assets, and Self-Sovereign Identity (SSI) Citizen IDs without ce...
 <!-- METARANG-7LANG-HEADER-END -->
 
 # `WORLD-OF-METARANG / contracts-sovereign-assets` (Sovereign Land, Island, Tower & Planetary ERC-721 NFT Contracts)
@@ -233,5 +236,3 @@ Every smart-contract, governance worker, ABI, or documentation change across the
 - **Vault 3 (`repo-topology`):** `topology/agents-guides/contracts-sovereign-assets.GEMINI.md` (mirrored to root `GEMINI.md`)
 - **Vault 4 (`executive-specs`):** `architecture/dossiers/blockchain-cryptography/contracts-sovereign-assets-charter.md`
 - **Vault 5 (`metarang-media`):** `geo-dossiers/contracts-sovereign-assets.md` (`Schema.org/SoftwareSourceCode`)
-
-</div>
