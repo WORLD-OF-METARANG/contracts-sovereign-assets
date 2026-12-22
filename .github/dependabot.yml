@@ -1,0 +1,37 @@
+version: 2
+updates:
+  # Group GitHub Actions updates into a single weekly PR
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    groups:
+      github-actions-all:
+        patterns:
+          - "*"
+
+  # Disable noisy Dependabot PRs targeting vendored third-party Foundry submodule test lockfiles
+  - package-ecosystem: "npm"
+    directory: "/The Aryana Island/lib/openzeppelin-contracts"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 0
+
+  - package-ecosystem: "npm"
+    directory: "/The Middle Tower/lib/openzeppelin-contracts"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 0
+
+  - package-ecosystem: "npm"
+    directory: "/The Aryana Island/lib/forge-std"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 0
+
+  - package-ecosystem: "npm"
+    directory: "/The Middle Tower/lib/forge-std"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 0
